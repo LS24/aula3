@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Olá, Ana</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        transition: background-color 0.35s ease;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 2.25rem;
+      }
+
+      button {
+        padding: 0.75rem 1.4rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #0f172a;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Olá, Ana</h1>
+    <button id="btn-cor" type="button">Mudar cor do fundo</button>
+
+    <script>
+      const cores = ["#f8fafc", "#fef3c7", "#dbeafe", "#dcfce7", "#fce7f3", "#ede9fe"];
+      let indiceAtual = 0;
+
+      const botao = document.getElementById("btn-cor");
+
+      botao.addEventListener("click", () => {
+        indiceAtual = (indiceAtual + 1) % cores.length;
+        document.body.style.backgroundColor = cores[indiceAtual];
+      });
+    </script>
+  </body>
+</html>

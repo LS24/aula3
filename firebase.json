@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "site": "aula1-roadmap",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "Par de chaves Messaging.txt"
+    ]
+  }
+}
