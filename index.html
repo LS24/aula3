@@ -3,62 +3,511 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Olá, Ana</title>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        font-family: system-ui, -apple-system, sans-serif;
-        background-color: #f8fafc;
-        color: #0f172a;
-        transition: background-color 0.35s ease;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 2.25rem;
-      }
-
-      button {
-        padding: 0.75rem 1.4rem;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #ffffff;
-        background-color: #0f172a;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: transform 0.15s ease, opacity 0.15s ease;
-      }
-
-      button:hover {
-        opacity: 0.9;
-      }
-
-      button:active {
-        transform: scale(0.97);
-      }
-    </style>
+    <title>BAI Digital (Demo) — Portal Bancário Institucional</title>
+    <meta
+      name="description"
+      content="Portal bancário demonstrativo inspirado no design institucional do Banco BAI, com simulador de crédito, câmbios e notificações Firebase."
+    />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <h1>Olá, Ana</h1>
-    <button id="btn-cor" type="button">Mudar cor do fundo</button>
+    <!-- Barra superior de segmentos -->
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <div class="segment-tabs" role="tablist" aria-label="Segmentos bancários">
+          <button class="segment-tab is-active" data-segment="particulares" role="tab" aria-selected="true">
+            Particulares
+          </button>
+          <button class="segment-tab" data-segment="afluente" role="tab" aria-selected="false">
+            Afluente
+          </button>
+          <button class="segment-tab" data-segment="premium" role="tab" aria-selected="false">
+            Premium
+          </button>
+          <button class="segment-tab" data-segment="empresas" role="tab" aria-selected="false">
+            Empresas
+          </button>
+          <button class="segment-tab" data-segment="institucional" role="tab" aria-selected="false">
+            Institucional
+          </button>
+        </div>
 
-    <script>
-      const cores = ["#f8fafc", "#fef3c7", "#dbeafe", "#dcfce7", "#fce7f3", "#ede9fe"];
-      let indiceAtual = 0;
+        <div class="topbar__links">
+          <a href="#cambios">Câmbios</a>
+          <a href="#canais-digitais">Canais Digitais</a>
+          <a href="#seguranca">Segurança</a>
+          <span class="demo-pill">Projeto Demo</span>
+        </div>
+      </div>
+    </div>
 
-      const botao = document.getElementById("btn-cor");
+    <!-- Barra de navegação principal -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a href="#" class="brand" aria-label="BAI Digital Demo - Início">
+          <div class="brand__mark">BAI</div>
+          <div class="brand__text">
+            <span class="brand__name">BAI Digital</span>
+            <span class="brand__sub">Portal Demonstrativo • Aula 1</span>
+          </div>
+        </a>
 
-      botao.addEventListener("click", () => {
-        indiceAtual = (indiceAtual + 1) % cores.length;
-        document.body.style.backgroundColor = cores[indiceAtual];
-      });
-    </script>
+        <nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+          <a href="#solucoes">Soluções</a>
+          <a href="#simulador">Simulador</a>
+          <a href="#cambios">Câmbios</a>
+          <a href="#canais-digitais">Alertas Push</a>
+          <a href="#seguranca">Notícias &amp; Segurança</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#canais-digitais" class="btn btn--outline">Ativar Alertas</a>
+          <button id="btn-open-demo-area" class="btn btn--primary" type="button">
+            Área Demo Directo
+          </button>
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Institucional -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span id="hero-eyebrow" class="hero__eyebrow">Segmento Particulares • Soluções Digitais</span>
+          <h1 id="hero-title" class="hero__title">
+            Confiança e inovação para acompanhar cada etapa da sua vida financeira.
+          </h1>
+          <p id="hero-desc" class="hero__desc">
+            Gira contas, cartões Multicaixa e Visa, poupanças e créditos com rapidez através de canais digitais
+            modernos e seguros.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#simulador" class="btn btn--gold">Simular Crédito</a>
+            <a href="#solucoes" class="btn btn--ghost-light">Explorar Soluções</a>
+          </div>
+
+          <div class="hero__controls" aria-label="Controlos do banner">
+            <button id="carousel-prev" class="carousel-btn" type="button" aria-label="Slide anterior">‹</button>
+            <div id="carousel-dots" class="carousel-dots">
+              <button class="carousel-dot is-active" data-slide="0" type="button" aria-label="Slide 1"></button>
+              <button class="carousel-dot" data-slide="1" type="button" aria-label="Slide 2"></button>
+              <button class="carousel-dot" data-slide="2" type="button" aria-label="Slide 3"></button>
+            </div>
+            <button id="carousel-next" class="carousel-btn" type="button" aria-label="Próximo slide">›</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="bank-card" aria-label="Cartão bancário ilustrativo">
+            <div class="bank-card__top">
+              <div class="bank-card__chip"></div>
+              <span id="card-tier" class="bank-card__label">PARTICULARES • DÉBITO / VISA</span>
+            </div>
+            <p class="bank-card__number">4532 •••• •••• 8910</p>
+            <div class="bank-card__bottom">
+              <div class="bank-card__meta">
+                <span>Titular ilustrativo</span>
+                <strong>CLIENTE DEMONSTRAÇÃO</strong>
+              </div>
+              <div class="bank-card__meta">
+                <span>Validade</span>
+                <strong>12/29</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Canais Digitais</span>
+            </div>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Responsivo</span>
+            </div>
+            <div class="hero-stat">
+              <strong>FCM</strong>
+              <span>Alertas Push</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de acesso rápido -->
+    <div class="quick-strip">
+      <div class="container">
+        <div class="quick-strip__grid">
+          <a href="#solucoes" class="quick-item">
+            <div class="quick-item__icon">💳</div>
+            <span>Contas &amp; Cartões</span>
+          </a>
+          <a href="#simulador" class="quick-item">
+            <div class="quick-item__icon">🧮</div>
+            <span>Simulador de Crédito</span>
+          </a>
+          <a href="#cambios" class="quick-item">
+            <div class="quick-item__icon">💱</div>
+            <span>Taxas de Câmbio</span>
+          </a>
+          <a href="#canais-digitais" class="quick-item">
+            <div class="quick-item__icon">🔔</div>
+            <span>Notificações Push</span>
+          </a>
+          <button id="quick-demo-area" class="quick-item" type="button">
+            <div class="quick-item__icon">📱</div>
+            <span>Preview Directo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secção de Soluções por Segmento -->
+    <section id="solucoes" class="section">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span id="solutions-tag" class="section__tag">Particulares</span>
+            <h2 id="solutions-title" class="section__title">Soluções pensadas para o seu dia a dia</h2>
+            <p id="solutions-subtitle" class="section__subtitle">
+              Selecione outro segmento na barra superior para ver a oferta adaptada a cada perfil de cliente.
+            </p>
+          </div>
+        </div>
+
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Simulador de Crédito + Câmbios -->
+    <section id="simulador" class="section section--white">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span class="section__tag">Ferramentas Financeiras</span>
+            <h2 class="section__title">Simulador de Crédito &amp; Câmbios Indicativos</h2>
+            <p class="section__subtitle">
+              Calcule prestações estimadas em Kwanzas (AOA) e consulte conversões de referência.
+            </p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Simulador -->
+          <div class="panel">
+            <h3>Simulador de Crédito</h3>
+            <p class="panel__lead">Valores meramente ilustrativos para fins de demonstração.</p>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="credit-type">Finalidade do Crédito</label>
+                <span id="credit-rate-label" class="form-value">TAN 18,5%</span>
+              </div>
+              <select id="credit-type" class="select-input">
+                <option value="18.5">Crédito Pessoal (TAN 18,5%)</option>
+                <option value="16.0">Crédito Automóvel (TAN 16,0%)</option>
+                <option value="12.5">Crédito Habitação (TAN 12,5%)</option>
+                <option value="14.0">Apoio Tesouraria Empresas (TAN 14,0%)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="credit-amount">Montante Pretendido</label>
+                <span id="credit-amount-label" class="form-value">2.500.000 Kz</span>
+              </div>
+              <input id="credit-amount" type="range" min="250000" max="50000000" step="250000" value="2500000" />
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="credit-months">Prazo de Reembolso</label>
+                <span id="credit-months-label" class="form-value">36 meses</span>
+              </div>
+              <input id="credit-months" type="range" min="6" max="120" step="6" value="36" />
+            </div>
+
+            <div class="sim-result">
+              <div class="sim-result__main">
+                <span>Prestação Mensal Estimada</span>
+                <strong id="sim-monthly">0 Kz</strong>
+              </div>
+              <div class="sim-result__details">
+                <div>
+                  <span>Montante Solicitado</span>
+                  <strong id="sim-principal">0 Kz</strong>
+                </div>
+                <div>
+                  <span>Total de Juros</span>
+                  <strong id="sim-interest">0 Kz</strong>
+                </div>
+                <div>
+                  <span>Total a Pagar</span>
+                  <strong id="sim-total">0 Kz</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Câmbios -->
+          <div id="cambios" class="panel">
+            <h3>Câmbios de Referência (AOA)</h3>
+            <p class="panel__lead">Taxas indicativas de demonstração para conversão rápida.</p>
+
+            <table class="rates-table">
+              <thead>
+                <tr>
+                  <th>Moeda</th>
+                  <th>Compra</th>
+                  <th>Venda</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>USD</strong> — Dólar Americano</td>
+                  <td>905,00 Kz</td>
+                  <td>925,00 Kz</td>
+                </tr>
+                <tr>
+                  <td><strong>EUR</strong> — Euro</td>
+                  <td>978,00 Kz</td>
+                  <td>1.002,00 Kz</td>
+                </tr>
+                <tr>
+                  <td><strong>GBP</strong> — Libra Esterlina</td>
+                  <td>1.145,00 Kz</td>
+                  <td>1.175,00 Kz</td>
+                </tr>
+                <tr>
+                  <td><strong>ZAR</strong> — Rand Sul-Africano</td>
+                  <td>48,50 Kz</td>
+                  <td>51,20 Kz</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="converter-box">
+              <div class="form-label-row">
+                <label for="fx-amount">Conversor Rápido para Kwanzas</label>
+              </div>
+              <div class="converter-row">
+                <input id="fx-amount" class="text-input" type="number" min="1" value="100" />
+                <select id="fx-currency" class="select-input">
+                  <option value="925">USD</option>
+                  <option value="1002">EUR</option>
+                  <option value="1175">GBP</option>
+                  <option value="51.2">ZAR</option>
+                </select>
+              </div>
+              <div class="converter-output" id="fx-result">≈ 92.500,00 Kz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canais Digitais + Integração Firebase Real -->
+    <section id="canais-digitais" class="section">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span class="section__tag">Transformação Digital • Firebase Integrado</span>
+            <h2 class="section__title">Canais Digitais &amp; Alertas em Tempo Real</h2>
+            <p class="section__subtitle">
+              Esta secção liga o portal diretamente ao Firebase Analytics e ao Firebase Cloud Messaging do projeto
+              <code>olamundo-a2bfa</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="digital-grid">
+          <div>
+            <ul class="feature-list">
+              <li>
+                <div class="feature-list__icon">01</div>
+                <div>
+                  <strong>Alertas Push de Movimentos e Campanhas</strong>
+                  <span>Receba notificações em primeiro plano ou em segundo plano via Service Worker (FCM).</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-list__icon">02</div>
+                <div>
+                  <strong>Telemetria com Firebase Analytics</strong>
+                  <span>Registe eventos de interação diretamente no painel do projeto Firebase.</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-list__icon">03</div>
+                <div>
+                  <strong>Experiência Omnicanal</strong>
+                  <span>Layout responsivo pronto para computador, tablet e smartphone sem dependências externas.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Central de Notificações Firebase</h3>
+            <p class="panel__lead">Ative as notificações do navegador para gerar o token FCM deste dispositivo.</p>
+
+            <div id="env-warning" class="warning-banner" hidden>
+              <strong>Atenção:</strong> abra o site via <code>https://aula1-roadmap.web.app</code> ou
+              <code>http://localhost</code> (não via <code>file://</code>) para ativar o Service Worker e Push.
+            </div>
+
+            <div class="status-grid">
+              <div class="status-item">
+                <span class="status-item__label">Firebase App</span>
+                <span id="status-app" class="badge badge--warn">Inicializando...</span>
+              </div>
+              <div class="status-item">
+                <span class="status-item__label">Analytics</span>
+                <span id="status-analytics" class="badge badge--warn">Verificando...</span>
+              </div>
+              <div class="status-item">
+                <span class="status-item__label">Service Worker</span>
+                <span id="status-sw" class="badge badge--warn">Registrando...</span>
+              </div>
+              <div class="status-item">
+                <span class="status-item__label">Permissão Push</span>
+                <span id="status-permission" class="badge badge--warn">Verificando...</span>
+              </div>
+            </div>
+
+            <div class="push-actions">
+              <button id="btn-enable-push" class="btn btn--primary" type="button" disabled>
+                Ativar Notificações e Gerar Token
+              </button>
+              <button id="btn-copy-token" class="btn btn--outline" type="button" disabled>
+                Copiar Token
+              </button>
+              <button id="btn-test-analytics" class="btn btn--outline" type="button" disabled>
+                Testar Analytics
+              </button>
+            </div>
+
+            <label for="token-output" class="status-item__label">Token FCM deste navegador</label>
+            <textarea
+              id="token-output"
+              readonly
+              placeholder="Clique em 'Ativar Notificações e Gerar Token' para receber o token FCM..."
+            ></textarea>
+
+            <div id="feedback" class="feedback" hidden></div>
+
+            <p id="empty-messages" class="panel__lead" style="margin-top: 0.9rem; margin-bottom: 0">
+              Nenhuma notificação recebida nesta sessão ainda.
+            </p>
+            <ul id="messages-list" class="messages-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notícias & Segurança -->
+    <section id="seguranca" class="section section--white">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span class="section__tag">Proteção &amp; Informação</span>
+            <h2 class="section__title">Segurança Digital &amp; Destaques</h2>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <span class="news-card__meta">Segurança Digital</span>
+            <h3>Nunca partilhe códigos SMS ou senhas de acesso</h3>
+            <p>
+              Nenhuma instituição bancária solicita códigos de confirmação por telefone, email ou redes sociais.
+              Verifique sempre o endereço HTTPS antes de aceder a serviços financeiros.
+            </p>
+          </article>
+          <article class="news-card">
+            <span class="news-card__meta">Poupança</span>
+            <h3>Planeie os seus objetivos com Depósitos a Prazo</h3>
+            <p>
+              Organize reservas de curto e médio prazo com transparência de rendimentos e acompanhamento digital
+              simplificado.
+            </p>
+          </article>
+          <article class="news-card">
+            <span class="news-card__meta">Empresas</span>
+            <h3>Gestão integrada de tesouraria e pagamentos</h3>
+            <p>
+              Automatize salários, pagamentos a fornecedores e cobranças corporativas com controlo de aprovações por
+              perfil.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé Institucional -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <h4>BAI Digital (Portal Demo)</h4>
+            <p style="font-size: 0.86rem; margin: 0">
+              Interface demonstrativa inspirada no design institucional do Banco BAI, construída em HTML, CSS e
+              JavaScript puros com integração Firebase (Hosting, Analytics e Cloud Messaging).
+            </p>
+          </div>
+          <div>
+            <h4>Segmentos</h4>
+            <ul>
+              <li><a href="#solucoes" data-footer-segment="particulares">Particulares</a></li>
+              <li><a href="#solucoes" data-footer-segment="afluente">Afluente</a></li>
+              <li><a href="#solucoes" data-footer-segment="premium">Premium</a></li>
+              <li><a href="#solucoes" data-footer-segment="empresas">Empresas</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ferramentas</h4>
+            <ul>
+              <li><a href="#simulador">Simulador de Crédito</a></li>
+              <li><a href="#cambios">Taxas de Câmbio</a></li>
+              <li><a href="#canais-digitais">Notificações Push</a></li>
+              <li><a href="#seguranca">Dicas de Segurança</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Projeto</h4>
+            <ul>
+              <li><span>Projeto Firebase: olamundo-a2bfa</span></li>
+              <li><span>Site: aula1-roadmap.web.app</span></li>
+              <li><span>Stack: HTML5 / CSS3 / JS ES Modules</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>
+            Aviso: este site é um projeto académico/demonstrativo (Aula 1 — Roadmap DevOps) inspirado no estilo visual
+            do Banco BAI, sem qualquer vínculo oficial e sem recolha de credenciais bancárias.
+          </span>
+          <span>© 2026 Portal Demonstrativo</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal genérico (Detalhes de Produto / Preview da Área Demo) -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__header">
+          <h3 id="modal-title">Detalhes</h3>
+          <button id="modal-close" class="modal__close" type="button" aria-label="Fechar">✕</button>
+        </div>
+        <div id="modal-body" class="modal__body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

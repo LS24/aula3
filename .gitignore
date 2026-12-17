@@ -1,1 +1,5 @@
 Par de chaves Messaging.txt
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.gitignore
